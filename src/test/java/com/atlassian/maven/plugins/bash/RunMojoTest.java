@@ -8,6 +8,7 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
@@ -51,6 +52,17 @@ public class RunMojoTest
             return;
         }
         fail("An exception was expected");
+    }
+
+    @Test
+    public void testSkip() throws MojoExecutionException, MojoFailureException
+    {
+        run.script = "echo AAA";
+        run.skip = true;
+        run.execute();
+
+        assertThat(log.info(), containsString("Skipping"));
+        assertThat(log.info(), not(containsString("AAA")));
     }
 
     private static final class MockLogger implements Log

@@ -24,8 +24,15 @@ public class RunMojo extends AbstractMojo
     @Parameter
     String script;
 
+    @Parameter
+    boolean skip;
+
     public void execute() throws MojoExecutionException, MojoFailureException
     {
+        if (skip) {
+            getLog().info("Skipping bash-maven-plugin:run");
+            return;
+        }
         if (StringUtils.isBlank(script))
         {
             getLog().error("No script provided");
