@@ -12,6 +12,32 @@
     <packaging>maven-plugin</packaging>
 
     <name>Bash Maven Plugin</name>
+    <description>Execute bash scripts in your pom.xml more easily than with the AntRun plugin</description>
+
+    <scm>
+        <connection>scm:git:ssh://git@bitbucket.org/atlassian/bash-maven-plugin.git</connection>
+        <developerConnection>scm:git:ssh://git@bitbucket.org/atlassian/bash-maven-plugin.git</developerConnection>
+        <url>https://bitbucket.org/atlassian/bash-maven-plugin</url>
+    </scm>
+
+    <issueManagement>
+        <system>BitBucket</system>
+        <url>https://bitbucket.org/atlassian/bash-maven-plugin/issues</url>
+    </issueManagement>
+
+    <organization>
+        <name>Atlassian</name>
+        <url>http://www.atlassian.com</url>
+    </organization>
+
+    <developers>
+        <developer>
+            <id>aragot</id>
+            <name>Adrien Ragot</name>
+            <email>aragot@atlassian.com</email>
+            <organization>Atlassian</organization>
+        </developer>
+    </developers>
 
     <dependencies>
         <dependency>
