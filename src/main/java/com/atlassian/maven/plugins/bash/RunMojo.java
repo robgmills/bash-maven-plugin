@@ -15,6 +15,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.util.Locale;
 
 @Mojo(name = "run")
 public class RunMojo extends AbstractMojo
@@ -27,8 +28,14 @@ public class RunMojo extends AbstractMojo
     {
         if (StringUtils.isBlank(script))
         {
-            getLog().info("No script provided");
+            getLog().error("No script provided");
             throw new MojoFailureException("No script provided");
+        }
+
+        if (System.getProperty("os.name").toUpperCase(Locale.ENGLISH).startsWith("WINDOWS")) {
+            getLog().error("The system property os.name is " + System.getProperty("os.name"));
+            getLog().error("Windows is not a compatible platform for bash-maven-plugin.");
+            throw new MojoFailureException("Can't execute bash-maven-plugin on Windows (yet).");
         }
 
         getLog().info("Executing script");
