@@ -29,6 +29,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -64,7 +66,9 @@ public class RunMojo extends AbstractMojo
             throw new MojoFailureException("Can't execute bash-maven-plugin on Windows (yet).");
         }
 
-        getLog().info("Executing script");
+        boolean debugMode = getLog().isDebugEnabled();
+
+        getLog().info("Executing bash script" + (debugMode ? " in debug mode" : ""));
 
         PrintWriter writer = null;
         try
@@ -85,10 +89,16 @@ public class RunMojo extends AbstractMojo
                     getLog().debug("File contents: " + text);
                 }
                 in.close();
+                getLog().info("Execution - Debug is on");
             }
 
             // Now, execute
-            ProcessBuilder ps = new ProcessBuilder("bash", file.getAbsolutePath());
+            List<String> arguments = new ArrayList<String>();
+            arguments.add("bash");
+            if (debugMode) arguments.add("-x");
+            arguments.add(file.getAbsolutePath());
+
+            ProcessBuilder ps = new ProcessBuilder(arguments);
             ps.redirectErrorStream(true);
             Process pr = ps.start();
             BufferedReader in = new BufferedReader(new InputStreamReader(pr.getInputStream()));
