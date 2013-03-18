@@ -23,10 +23,9 @@
     <build>
         <plugins>
             <plugin>
-                <!-- Runs with:
-                    mvn2 bash-maven-plugin:run
-                    mvn3 bash:run
-                    mvn* install
+                <!-- Run with:
+                    mvn bash:run
+                    mvn install
                 -->
                 <groupId>com.atlassian.maven.plugins</groupId>
                 <artifactId>bash-maven-plugin</artifactId>
@@ -44,9 +43,7 @@
                     <script>
                         COOK="Ducasse"
                         echo "The best cook is: $COOK"
-                        echo "BBB"
                         echo "${example.one}"
-                        echo "CCC"
                         exit 1
                     </script>
                 </configuration>

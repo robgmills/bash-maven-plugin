@@ -4,7 +4,7 @@ Executes a bash script from Maven.
 
 # Why?
 
-It's an alternative to the AntRun Maven plugin. AntRun requires to describe the tasks in an XML format and it isn't easy to read and debug.
+It's an alternative to the AntRun Maven plugin. AntRun requires to describe the tasks in an XML format. Bash-maven-plugin makes it easier to debug.
 
 # How?
 
