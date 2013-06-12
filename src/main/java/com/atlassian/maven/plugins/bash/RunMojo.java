@@ -80,13 +80,13 @@ public class RunMojo extends AbstractMojo
             writer.close();
 
             // Display the file
-            if (getLog().isDebugEnabled())
+            if (getLog().isInfoEnabled())
             {
                 BufferedReader in = new BufferedReader(new FileReader(file));
                 String text;
                 while ((text = in.readLine()) != null)
                 {
-                    getLog().debug("File contents: " + text);
+                    getLog().info("File contents: " + text);
                 }
                 in.close();
                 getLog().info("Execution - Debug is on");
