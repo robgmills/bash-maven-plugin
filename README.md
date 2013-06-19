@@ -54,6 +54,15 @@ See src/test/resources/pom.xml:
             </dependency>
         </dependencies>
 
-        
-    
+# How to use
 
+    :::bash
+        git clone git@bitbucket.org:atlassian/bash-maven-plugin.git
+        cd bash-maven-plugin
+
+        # Compile and install the plugin in your local repository
+        mvn clean install
+
+        # See an example
+        cd src/test/resources
+        mvn clean install
